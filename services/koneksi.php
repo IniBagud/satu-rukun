@@ -1,7 +1,13 @@
 <?php
 session_start();
 
-$conn = mysqli_connect("localhost", "root", "", "saturukun_db");
+$host = getenv('MYSQLHOST') ?: 'localhost';
+$user = getenv('MYSQLUSER') ?: 'root';
+$pass = getenv('MYSQLPASSWORD') ?: '';
+$db   = getenv('MYSQLDATABASE') ?: 'saturukun_db';
+$port = getenv('MYSQLPORT') ?: 3306;
+
+$conn = mysqli_connect($host, $user, $pass, $db, $port);
 
 if (!$conn) {
     die("Koneksi database gagal: " . mysqli_connect_error());
