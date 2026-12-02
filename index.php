@@ -29,7 +29,7 @@ $stat   = mysqli_fetch_assoc($q_stat);
       <!-- Brand / Logo Name -->
       <div class="flex items-center space-x-1">
         <a
-          href="index.html"
+          href="index.php"
           class="flex items-center space-x-3 group cursor-pointer"
         >
         <img
@@ -66,7 +66,7 @@ $stat   = mysqli_fetch_assoc($q_stat);
           >Kegiatan</a
         >
         <a
-          href="./halaman/lokasi.html"
+          href="./halaman/lokasi.php"
           class="hover:text-emerald-700 transition"
           >Lokasi RW</a
         >

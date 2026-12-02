@@ -6,6 +6,6 @@ session_unset();
 session_destroy();
 
 // landing page
-header("Location: index.php");
+header("Location: ../index.php");
 exit;
 ?>
