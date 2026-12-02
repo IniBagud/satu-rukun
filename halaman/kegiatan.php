@@ -56,7 +56,7 @@ $q_kegiatan = mysqli_query($conn, "SELECT * FROM kegiatan WHERE status = 'Dipubl
           class="bg-emerald-800 text-white px-4 py-2 rounded-xl font-medium shadow-sm"
           >Kegiatan</a
         >
-        <a href="lokasi.html" class="hover:text-emerald-700 transition"
+        <a href="lokasi.php" class="hover:text-emerald-700 transition"
           >Lokasi RW</a
         >
         <a href="berita.php" class="hover:text-emerald-700 transition"
@@ -244,7 +244,7 @@ $q_kegiatan = mysqli_query($conn, "SELECT * FROM kegiatan WHERE status = 'Dipubl
   <!-- Tombol Logout -->
   <div>
     <a
-      href="logout.php"
+      href="../services/logout.php"
       class="w-full bg-red-500 hover:bg-red-600 text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 transition duration-200 shadow-sm"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,3 +1,10 @@
+<?php
+require '../services/koneksi.php';
+
+$q_stat = mysqli_query($conn, "SELECT * FROM statistik WHERE id = 1");
+$stat   = mysqli_fetch_assoc($q_stat);
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -45,7 +52,7 @@
           >Kegiatan</a
         >
         <a
-          href="lokasi.html"
+          href="lokasi.php"
           class="bg-emerald-800 text-white px-4 py-2 rounded-xl font-medium shadow-sm"
           >Lokasi RW</a
         >
@@ -57,14 +64,43 @@
         >
       </nav>
 
-      <!-- Login Button -->
-      <div>
-        <a
-          href="login.html"
-          class="px-5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-full text-sm font-medium transition"
-        >
-          Login
-        </a>
+      
+
+        <div>
+            <?php if (isset($_SESSION['user_id'])): ?>
+              <!-- Tombol Foto/Ikon Orang saat Sudah Login -->
+              <button
+                id="userMenuBtn"
+                class="flex items-center space-x-2 bg-emerald-800 hover:bg-emerald-900 text-white p-2.5 sm:px-4 sm:py-2 rounded-full transition duration-200 shadow-sm focus:outline-none"
+              >
+                <!-- Icon Orang -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+                <span class="text-xs sm:text-sm font-medium hidden sm:inline">
+                  <?= htmlspecialchars($_SESSION['nama']) ?>
+                </span>
+              </button>
+            <?php else: ?>
+              <!-- Tombol Login biasa jika Belum Login -->
+              <a
+                href="./halaman/login.html"
+                class="px-5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-full text-sm font-medium transition"
+              >
+                Login
+              </a>
+            <?php endif; ?>
       </div>
     </header>
     <!-- Main Content Area - Lokasi RW -->
@@ -203,5 +239,87 @@
         </div>
       </div>
     </footer>
+
+        <!-- Overlay Gelap Background -->
+    <div
+      id="userMenuOverlay"
+      class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <!-- Drawer Panel Popup (Bergeser dari Kanan ke Kiri) -->
+    <div
+      id="userMenuDrawer"
+      class="fixed top-0 right-0 h-full w-72 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col justify-between"
+    >
+      <div>
+        <!-- Header Popup -->
+        <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
+          <h3 class="text-sm font-bold text-gray-800">Akun Saya</h3>
+          <button id="closeMenuBtn" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Informasi Profil User -->
+        <div class="flex items-center space-x-3 bg-emerald-50/60 p-3.5 rounded-2xl border border-emerald-100/50 mb-6">
+          <div class="w-10 h-10 bg-emerald-800 text-white rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-sm font-bold text-gray-800 truncate">
+              <?= htmlspecialchars($_SESSION['nama'] ?? 'Warga') ?>
+            </p>
+            <span class="inline-block text-[11px] font-medium text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md uppercase tracking-wider">
+              <?= htmlspecialchars($_SESSION['role'] ?? 'warga') ?>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Logout -->
+      <div>
+        <a
+          href="../services/logout.php"
+          class="w-full bg-red-500 hover:bg-red-600 text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 transition duration-200 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span>Keluar / Logout</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Script Logika Buka/Tutup Popup -->
+    <script>
+      const userMenuBtn = document.getElementById("userMenuBtn");
+      const userMenuOverlay = document.getElementById("userMenuOverlay");
+      const userMenuDrawer = document.getElementById("userMenuDrawer");
+      const closeMenuBtn = document.getElementById("closeMenuBtn");
+
+      function openUserMenu() {
+        userMenuOverlay.classList.remove("hidden");
+        setTimeout(() => {
+          userMenuOverlay.classList.remove("opacity-0");
+          userMenuDrawer.classList.remove("translate-x-full");
+        }, 10);
+      }
+
+      function closeUserMenu() {
+        userMenuDrawer.classList.add("translate-x-full");
+        userMenuOverlay.classList.add("opacity-0");
+        setTimeout(() => {
+          userMenuOverlay.classList.add("hidden");
+        }, 300);
+      }
+
+      if (userMenuBtn) userMenuBtn.addEventListener("click", openUserMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener("click", closeUserMenu);
+      if (userMenuOverlay) userMenuOverlay.addEventListener("click", closeUserMenu);
+    </script>
   </body>
 </html>
