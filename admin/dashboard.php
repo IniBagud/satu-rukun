@@ -1,5 +1,5 @@
 <?php
-require '../koneksi.php';
+require '../services/koneksi.php';
 
 // Proteksi Akses Admin
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
