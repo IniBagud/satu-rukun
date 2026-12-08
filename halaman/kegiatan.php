@@ -18,93 +18,176 @@ $q_kegiatan = mysqli_query($conn, "SELECT * FROM kegiatan WHERE status = 'Dipubl
     <title>Kegiatan</title>
   </head>
   <body>
-    <header
-      class="bg-white border-b border-gray-100 py-4 px-6 md:px-16 flex items-center justify-between"
-    >
-      <!-- Brand / Logo Name -->
-      <div class="flex items-center space-x-1">
-        <a
-          href="../index.php"
-          class="flex items-center space-x-3 group cursor-pointer"
+    <!-- Navbar Header -->
+    <header class="relative bg-white border-b border-gray-100">
+      <div class="py-4 px-6 md:px-16 flex items-center justify-between">
+        <!-- Brand / Logo Name -->
+        <div class="flex items-center space-x-1">
+          <a
+            href="../index.php"
+            class="flex items-center space-x-3 group cursor-pointer"
+          >
+            <img
+              src="../assets/gambar/logo_main_web.png"
+              alt="Logo Satu Rukun"
+              class="h-10 w-auto"
+            />
+            <div class="font-bold text-xl leading-none text-emerald-800">
+              SatuRukun <br />
+              <span class="text-sm font-normal text-gray-400 tracking-wider">
+                RW 001 Garut
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Napbar desktop -->
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-600"
         >
-          <img
-            src="../assets/gambar/logo_main_web.png"
-            alt="Logo Satu Rukun"
-            class="h-10 w-auto"
-          />
-          <div class="font-bold text-xl leading-none text-emerald-800">
-            SatuRukun <br />
-            <span class="text-sm font-normal text-gray-400 tracking-wider">
-              RW 001 Garut
-            </span>
-          </div>
-        </a>
+          <a
+            href="layananlapor.php"
+            class="hover:text-emerald-700 transition"
+            >Layanan Publik</a
+          >
+          <a
+            href="profil-rw.php"
+            class="hover:text-emerald-700 transition"
+            >Profil Ketua RW</a
+          >
+          <a
+            href=" kegiatan.php"
+            class="bg-emerald-800 text-white px-4 py-2 rounded-xl font-medium shadow-sm"
+            >Kegiatan</a
+          >
+          <a
+            href=" lokasi.php"
+            class="hover:text-emerald-700 transition"
+            >Lokasi RW</a
+          >
+          <a
+            href=" berita.php"
+            class="hover:text-emerald-700 transition"
+            >Berita</a
+          >
+          <a
+            href=" keuangan.php"
+            class="hover:text-emerald-700 transition"
+            >Laporan Keuangan</a
+          >
+        </nav>
+
+        <!-- Tombol Login / Profil User & Tombol dropdown -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <?php if (isset($_SESSION['user_id'])): ?>
+            <!-- Tombol Foto/Ikon Orang saat Sudah Login -->
+            <button
+              id="userMenuBtn"
+              class="flex items-center space-x-2 bg-emerald-800 hover:bg-emerald-900 text-white p-2.5 sm:px-4 sm:py-2 rounded-full transition duration-200 shadow-sm focus:outline-none"
+            >
+              <!-- Icon Orang -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
+              </svg>
+              <span class="text-xs sm:text-sm font-medium hidden sm:inline">
+                <?= htmlspecialchars($_SESSION['nama']) ?>
+              </span>
+            </button>
+          <?php else: ?>
+            <!-- Tombol Login biasa jika Belum Login -->
+            <a
+              href=" login.html"
+              class="px-5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-full text-sm font-medium transition"
+            >
+              Login
+            </a>
+          <?php endif; ?>
+
+          <!-- Tombol dropdown -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            class="lg:hidden p-2 rounded-lg text-emerald-800 hover:text-emerald-800 hover:bg-gray-100 transition focus:outline-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Navigation Links -->
+      <!-- Dropdown Menu Mobile  -->
       <nav
-        class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-600"
+        id="mobileMenu"
+        class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm font-medium text-emerald-800"
       >
-        <a href="layananlapor.php" class="hover:text-emerald-700 transition"
+        <a
+          href=" layananlapor.php"
+          class="block py-1.5"
           >Layanan Publik</a
         >
-        <a href="profil-rw.php" class="hover:text-emerald-700 transition"
+        <a
+          href=" profil-rw.php"
+          class="block py-1.5"
           >Profil Ketua RW</a
         >
         <a
-          href="kegiatan.php"
-          class="bg-emerald-800 text-white px-4 py-2 rounded-xl font-medium shadow-sm"
+          href=" kegiatan.php"
+          class="block py-1.5"
           >Kegiatan</a
         >
-        <a href="lokasi.php" class="hover:text-emerald-700 transition"
+        <a
+          href=" lokasi.php"
+          class="block py-1.5"
           >Lokasi RW</a
         >
-        <a href="berita.php" class="hover:text-emerald-700 transition"
+        <a
+          href=" berita.php"
+          class="block py-1.5"
           >Berita</a
         >
-        <a href="keuangan.php" class="hover:text-emerald-700 transition"
+        <a
+          href=" keuangan.php"
+          class="block py-1.5"
           >Laporan Keuangan</a
         >
       </nav>
-
-      <div>
-  <?php if (isset($_SESSION['user_id'])): ?>
-    <!-- Tombol Foto/Ikon Orang saat Sudah Login -->
-    <button
-      id="userMenuBtn"
-      class="flex items-center space-x-2 bg-emerald-800 hover:bg-emerald-900 text-white p-2.5 sm:px-4 sm:py-2 rounded-full transition duration-200 shadow-sm focus:outline-none"
-    >
-      <!-- Icon Orang -->
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-        />
-      </svg>
-      <span class="text-xs sm:text-sm font-medium hidden sm:inline">
-        <?= htmlspecialchars($_SESSION['nama']) ?>
-      </span>
-    </button>
-  <?php else: ?>
-    <!-- Tombol Login biasa jika Belum Login -->
-    <a
-      href="./halaman/login.html"
-      class="px-5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-full text-sm font-medium transition"
-    >
-      Login
-    </a>
-  <?php endif; ?>
-</div>
-
     </header>
+
+    <script>
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+    </script>
+
     <!-- Main Content Area - Kegiatan -->
     <main
       class="min-h-screen bg-gray-200 py-12 px-4 sm:px-6 lg:px-8 flex flex-col items-center"
