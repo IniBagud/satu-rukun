@@ -7,54 +7,102 @@
     <title>Register</title>
   </head>
   <body>
-    <header
-      class="bg-white border-b border-gray-100 py-4 px-6 md:px-16 flex items-center justify-between"
-    >
-      <!-- Brand / Logo Name -->
-      <div class="flex items-center space-x-1">
-        <a
-          href="../index.php"
-          class="flex items-center space-x-3 group cursor-pointer"
+    <header class="relative bg-white border-b border-gray-100">
+      <div class="py-4 px-6 md:px-16 flex items-center justify-between">
+        <!-- Brand / Logo Name -->
+        <div class="flex items-center space-x-1 lg:w-44">
+          <a
+            href="../index.php"
+            class="flex items-center space-x-3 group cursor-pointer"
+          >
+            <img
+              src="../assets/gambar/logo_main_web.png"
+              alt="Logo Satu Rukun"
+              class="h-10 w-auto"
+            />
+            <div class="font-bold text-xl leading-none text-emerald-800">
+              SatuRukun <br />
+              <span class="text-sm font-normal text-gray-400 tracking-wider">
+                RW 001 Garut
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Navbar Desktop -->
+        <nav
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-sm font-medium text-gray-600"
         >
-          <img
-            src="../assets/gambar/logo_main_web.png"
-            alt="Logo Satu Rukun"
-            class="h-10 w-auto"
-          />
-          <div class="font-bold text-xl leading-none text-emerald-800">
-            SatuRukun <br />
-            <span class="text-sm font-normal text-gray-400 tracking-wider">
-              RW 001 Garut
-            </span>
-          </div>
-        </a>
+          <a href="layananlapor.php" class="hover:text-emerald-700 transition"
+            >Layanan Publik</a
+          >
+          <a href="profil-rw.php" class="hover:text-emerald-700 transition"
+            >Profil Ketua RW</a
+          >
+          <a href="kegiatan.php" class="hover:text-emerald-700 transition"
+            >Kegiatan</a
+          >
+          <a href="lokasi.php" class="hover:text-emerald-700 transition"
+            >Lokasi RW</a
+          >
+          <a href="berita.php" class="hover:text-emerald-700 transition"
+            >Berita</a
+          >
+          <a href="keuangan.php" class="hover:text-emerald-700 transition"
+            >Laporan Keuangan</a
+          >
+        </nav>
+
+        <!-- Penyeimbang Desktop & Tombol Dropdown Mobile -->
+        <div class="flex items-center justify-end lg:w-44">
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            class="lg:hidden p-2 rounded-lg text-emerald-800 hover:bg-gray-100 transition focus:outline-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Navigation Links -->
+      <!-- Dropdown Menu Mobile -->
       <nav
-        class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-600"
+        id="mobileMenu"
+        class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm font-medium text-emerald-800"
       >
-        <a href="layananlapor.php" class="hover:text-emerald-700 transition"
-          >Layanan Publik</a
-        >
-        <a href="profil-rw.php" class="hover:text-emerald-700 transition"
-          >Profil Ketua RW</a
-        >
-        <a href="kegiatan.php" class="hover:text-emerald-700 transition"
-          >Kegiatan</a
-        >
-        <a href="lokasi.php" class="hover:text-emerald-700 transition"
-          >Lokasi RW</a
-        >
-        <a href="berita.php" class="hover:text-emerald-700 transition"
-          >Berita</a
-        >
-        <a href="keuangan.php" class="hover:text-emerald-700 transition"
-          >Laporan Keuangan</a
-        >
+        <a href="layananlapor.php" class="block py-1.5">Layanan Publik</a>
+        <a href="profil-rw.php" class="block py-1.5">Profil Ketua RW</a>
+        <a href="kegiatan.php" class="block py-1.5">Kegiatan</a>
+        <a href="lokasi.php" class="block py-1.5">Lokasi RW</a>
+        <a href="berita.php" class="block py-1.5">Berita</a>
+        <a href="keuangan.php" class="block py-1.5">Laporan Keuangan</a>
       </nav>
-      <div class="hidden lg:block w-35"></div>
     </header>
+
+    <script>
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+    </script>
 
     <!-- Main Content Area -->
     <main class="grow flex flex-col items-center justify-center px-4 py-12">
