@@ -466,7 +466,7 @@ $sudah_login = isset($_SESSION['user_id']);
         <!-- Modal Popup Pengajuan Surat -->
         <div
           id="modalSuratOverlay"
-          class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 opacity-0 transition-opacity duration-300 flex items-center justify-center p-4"
+          class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4"
         >
           <div
             id="modalSuratBox"
@@ -693,7 +693,7 @@ $sudah_login = isset($_SESSION['user_id']);
       </div>
     </footer>
 
-    <div class= mengatur popup user menu di pojok kanan atas>
+    <div>
       <div
         id="userMenuOverlay"
         class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"
